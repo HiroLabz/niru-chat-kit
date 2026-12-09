@@ -194,6 +194,11 @@ export function Composer({
     suggestions: slash.open || mention.open ? NO_SUGGESTIONS : suggestions,
     onFill: onChange,
   });
+  const suggestionAria = composerSuggestions.open
+    ? { role: "combobox", "aria-autocomplete": "list" as const, "aria-expanded": true }
+    : "role" in fieldAria
+      ? { "aria-expanded": false }
+      : {};
   /** The slash and mention lists get each key first; what they leave alone goes on to the suggestions. */
   function handleFieldKeyDown(event: KeyboardEvent<HTMLTextAreaElement | HTMLInputElement>) {
     slash.handleKeyDown(event);
@@ -301,7 +306,7 @@ export function Composer({
               inputRef: mention.inputRef,
               inputProps: {
                 "data-chat": "composer-input",
-                "aria-expanded": composerSuggestions.open,
+                ...suggestionAria,
                 "aria-controls": composerSuggestions.open ? composerSuggestions.listboxId : undefined,
                 "aria-activedescendant": composerSuggestions.activeId,
                 ...fieldAria,
