@@ -17,6 +17,33 @@ import { TurnCopyButton } from "./turn-copy-button";
 import { TurnDeleteButton } from "./turn-delete-button";
 import { TurnSaveButton } from "./turn-save-button";
 
+/**
+ * The turn whose hover or keyboard focus shows its actions row. A host that draws `TurnActions`
+ * under a line of its own marks that line's box with `data-chat="turn-body"` for the same reveal.
+ */
+const TURN_BODY = '[data-chat="turn-body"]';
+
+/**
+ * The actions row stays out of sight until the person points at its turn or moves keyboard focus
+ * into it, so a long thread is not a column of icons. It is hidden with opacity, not `display` or
+ * `visibility`, so Tab still reaches each button and the focus shows the row. Where nothing can
+ * hover (touch screens) the row is always shown. The buttons are a size under MUI's small one.
+ */
+const ACTIONS_ROW_SX = {
+  alignItems: "center",
+  flexWrap: "wrap",
+  rowGap: 0.25,
+  minWidth: 0,
+  mt: 0.25,
+  opacity: 0,
+  transition: "opacity 120ms",
+  [`${TURN_BODY}:hover &, ${TURN_BODY}:focus-within &, &:hover, &:focus-within`]: { opacity: 1 },
+  "@media (hover: none)": { opacity: 1 },
+  "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+  "& .MuiIconButton-root": { p: 0.5 },
+  "& .MuiSvgIcon-root": { fontSize: 16 },
+} as const;
+
 function SiblingSwitcher({
   siblingIds,
   index,
@@ -127,7 +154,7 @@ export function TurnActions({
   ) : null;
   if (!serverId) {
     return copyAction || saveAction || extraActions || deleteAction ? (
-      <Stack direction="row" data-chat="actions" sx={scheme((c) => ({ alignItems: "center", flexWrap: "wrap", rowGap: 0.25, minWidth: 0, mt: 0.25, color: c.mutedText }))}>
+      <Stack direction="row" data-chat="actions" sx={scheme((c) => ({ ...ACTIONS_ROW_SX, color: c.mutedText }))}>
         {copyAction}
         {saveAction}
         {extraActions}
@@ -148,7 +175,7 @@ export function TurnActions({
       direction="row"
       spacing={0.25}
       data-chat="actions"
-      sx={scheme((c) => ({ alignItems: "center", flexWrap: "wrap", rowGap: 0.25, minWidth: 0, mt: 0.25, color: c.mutedText }))}
+      sx={scheme((c) => ({ ...ACTIONS_ROW_SX, color: c.mutedText }))}
     >
       {showBranches ? (
         <SiblingSwitcher siblingIds={siblingIds} index={index} actions={actions} />

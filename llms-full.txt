@@ -176,7 +176,7 @@ export function Chat() {
 
 ## A turn
 
-- `TurnActions`: the controls under a settled turn: copy, regenerate, edit, version arrows, rating and, when `actions.onDelete` is given, Delete behind a confirm, and when `actions.onSave` is given, a Save bookmark after Copy. Props: `message`, `actions` (a `ChatTurnActions`), `onStartEdit`. Example: `<TurnActions message={m} actions={{ disabled: false, onDelete: remove }} onStartEdit={edit} />`
+- `TurnActions`: the controls under a settled turn: copy, regenerate, edit, version arrows, rating and, when `actions.onDelete` is given, Delete behind a confirm, and when `actions.onSave` is given, a Save bookmark after Copy. The row shows on hover or keyboard focus of its turn (a box marked `data-chat="turn-body"`), and always where nothing can hover. Props: `message`, `actions` (a `ChatTurnActions`), `onStartEdit`. Example: `<TurnActions message={m} actions={{ disabled: false, onDelete: remove }} onStartEdit={edit} />`
 - `TurnCopyButton`: copies a reply's markdown and says "Copied".
 - `TurnTimeline`: the activity timeline of a turn ("Worked for 7s"). `TurnSteps`, `summarizeTurnSteps`, `TurnStepsSummary`: a turn's steps inside `Reasoning`.
 - `MessageNotes`: notes on how an answer ended (stopped, not grounded).
